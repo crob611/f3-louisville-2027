@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= h config["title"] %></title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --ink: #16181b; --soft: #5b626b; --line: #dfe2e6; --hover: #f4f5f7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #131518; --ink: #eceef0; --soft: #a0a7b0; --line: #2d3238; --hover: #1c1f23; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  h1 { margin: 0; font-size: 2.1rem; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+  p { margin: .5rem 0 0; color: var(--soft); }
+  .people { margin-top: 1.5rem; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { position: relative; padding: .8rem .5rem .8rem 2rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--hover); }
+  summary::before { content: ""; position: absolute; left: .6rem; top: 1.35rem; width: .5rem; height: .5rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+  details[open] summary::before { transform: rotate(45deg); }
+  h2 { margin: 0; font-size: 1.3rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .stats { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .15rem; color: var(--soft); font-size: .9375rem; }
+  .stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  table { width: 100%; margin: .25rem 0 1.25rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: .4rem .5rem; border-bottom: 1px solid var(--line); text-align: center; }
+  th:first-child { padding-left: 2rem; text-align: left; font-weight: 400; }
+  thead th { color: var(--soft); font-size: .875rem; font-weight: 600; vertical-align: bottom; line-height: 1.2; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  @media (max-width: 30rem) { th, td { padding-inline: .25rem; } }
+  @media (prefers-reduced-motion: reduce) { summary::before { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1><%= h config["title"] %></h1>
+  <p><%= start_date.strftime("%B %-d, %Y") %><%= end_date ? " to #{end_date.strftime("%B %-d, %Y")}" : " onward" %>. Updated <time datetime="<%= updated_at.strftime("%Y-%m-%dT%H:%M:%S%:z") %>"><%= updated_at.strftime("%b %-d at %-I:%M %p %Z") %></time>.</p>
+<%- if demo -%>
+  <p><strong>Sample data. These PAX and their numbers are invented.</strong></p>
+<%- end -%>
+<%- if stats.pax.empty? -%>
+  <p>No posts yet. They show up here once a backblast is in.</p>
+<%- end -%>
+  <div class="people">
+<%- stats.pax.each do |pax| -%>
+    <details>
+      <summary>
+        <h2><%= h pax.name %></h2>
+        <div class="stats">
+          <span>Posts: <b><%= pax.posts %></b></span>
+          <span>Locations visited: <b><%= pax.posts_at.size %></b></span>
+          <span>Qs: <b><%= pax.qs %></b></span>
+          <span>Locations Q'd: <b><%= pax.qs_at.size %></b></span>
+        </div>
+      </summary>
+      <table>
+        <thead><tr><th scope="col">Location</th><th scope="col">Posted</th><th scope="col">Post count</th><th scope="col">Q'd</th><th scope="col">Q count</th></tr></thead>
+        <tbody>
+<%- locations.names.each do |location| -%>
+<%- posts = pax.posts_at.fetch(location, 0); qs = pax.qs_at.fetch(location, 0) -%>
+          <tr><th scope="row"><%= h location %></th><td><%= posts.positive? ? "✅" : "❌" %></td><td><%= posts %></td><td><%= qs.positive? ? "✅" : "❌" %></td><td><%= qs %></td></tr>
+<%- end -%>
+        </tbody>
+      </table>
+    </details>
+<%- end -%>
+  </div>
+</main>
+</body>
+</html>

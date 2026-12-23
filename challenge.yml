@@ -1,0 +1,42 @@
+# Everything specific to your challenge lives here.
+title: "Iron Horse Challenge 2027"
+
+# Region org IDs to include. Find yours with: ruby build.rb --find-region "Your Region"
+region_org_ids: [25209] # Louisville
+
+# Inclusive, YYYY-MM-DD. Leave end_date empty for no end.
+start_date: 2026-12-01 # TEST RANGE. Real challenge: 2027-01-01
+end_date: 2026-12-31 # TEST RANGE. Real challenge: 2027-03-31
+
+time_zone: "America/New_York"
+
+# Whether a Co-Q gets credit for a Q.
+count_co_q: true
+
+# The rows in each PAX's table. A workout goes to the first rule that fits:
+#   1. name_starts_with: its name starts with this
+#   2. location_ids:     F3 location it was held at
+#   3. ao_ids:           its AO's home, used only when the workout has no location set
+# Anything else counts as "Other". Blackops moves around, so it has no home.
+locations:
+  "The O":                         { location_ids: [34097], ao_ids: [34097, 51292, 51300] }
+  "Posh":                          { location_ids: [34100], ao_ids: [34100, 51301] }
+  "The Mutt":                      { location_ids: [34099], ao_ids: [34099, 51287, 51299, 51289] }
+  "Vets":                          { location_ids: [34101], ao_ids: [34101, 51297, 51288] }
+  "The County":                    { location_ids: [34102], ao_ids: [34102, 51290, 51286, 51302] }
+  "Pleasantville":                 { location_ids: [51035], ao_ids: [34086] }
+  "Bayside":                       { location_ids: [34104], ao_ids: [34104, 51293] }
+  "North Posh":                    { location_ids: [34088], ao_ids: [34088] }
+  "Boondocks":                     { location_ids: [32795], ao_ids: [32795, 51294] }
+  "The Garden":                    { location_ids: [34106], ao_ids: [34106, 51291] }
+  "The Patriot":                   { location_ids: [32036], ao_ids: [32036, 51303, 51298, 37537] }
+  "The Stable":                    { location_ids: [46688], ao_ids: [46688, 51305, 51295, 53211] }
+  "Hawk’s Nest":                   { location_ids: [51023], ao_ids: [51254, 51255] }
+  "Tyler Park":                    { location_ids: [47223], ao_ids: [47223] }
+  "The Sandlot":                   { location_ids: [46416], ao_ids: [46416] }
+  "FSRC":                          { location_ids: [49951], ao_ids: [49773] }
+  "The Sergeant (Jeffersonville)": { location_ids: [51458], ao_ids: [52175] }
+  "Springfield (Simpsonville)":    { location_ids: [51620], ao_ids: [52213] }
+  "BOB":                           { location_ids: [49950], ao_ids: [51285, 51304, 51296] }
+  "GRC":                           { name_starts_with: "GRC" }
+  "Iroquois":                      { location_ids: [51147], ao_ids: [51979] }
