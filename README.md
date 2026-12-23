@@ -27,6 +27,7 @@ The real page is written to `dist/index.html`.
 
 - A post is one PAX on one workout's backblast. Planned attendance (HC) is ignored.
 - A Q also counts as a post. Co-Qs get Q credit unless `count_co_q` is false.
+- Only the PAX listed in `challenge.yml` are shown.
 - PAX are matched by name, ignoring case, so two accounts with one name are combined.
 - Workouts are grouped into the locations in `challenge.yml`. Anything that fits none of them is "Other",
   which counts as one location. If a new AO or location is added in F3, add its ID there.

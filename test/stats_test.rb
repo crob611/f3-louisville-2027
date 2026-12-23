@@ -54,6 +54,12 @@ class StatsTest < Minitest::Test
     assert_equal ["Unnamed PAX", "Unnamed PAX"], pax.map(&:name)
   end
 
+  def test_only_listed_pax_are_shown
+    records = { 1 => [record(1, "q", "caitlin clark (C Squared)"), record(2, "pax", "Lights Out"), record(3, "pax", nil)] }
+    pax = stats(EVENTS.first(1), records, only: ["Tron", "Caitlin Clark"]).pax
+    assert_equal [["Caitlin Clark", 1, 1], ["Tron", 0, 0]], pax.map { |p| [p.name, p.posts, p.qs] }
+  end
+
   def test_names_are_alphabetical
     pax = stats(EVENTS.first(1), { 1 => [record(1, "q", "Zed"), record(2, "pax", "apple")] }).pax
     assert_equal %w[apple Zed], pax.map(&:name)

@@ -13,6 +13,32 @@ time_zone: "America/New_York"
 # Whether a Co-Q gets credit for a Q.
 count_co_q: true
 
+# Who is in the challenge, by F3 name. Capitals don't matter, and neither does anything in
+# parentheses after the name in F3. Everyone here is shown, even with no posts yet.
+# Leave the list empty to show everyone who posted.
+pax:
+  - "Brisket"
+  - "Caitlin Clark"
+  - "Carmen Sandiego"
+  - "Crowdstrike"
+  - "Glowsticks"
+  - "Jitterbug"
+  - "Lightfoot"
+  - "Lotus123"
+  - "Pouches"
+  - "PWT"
+  - "Quikset"
+  - "Sewanee"
+  - "Shaggy"
+  - "Showboat"
+  - "Side Swipe"
+  - "Sipowicz"
+  - "Steve-O"
+  - "Sump Pump"
+  - "Tall Tale"
+  - "Tron"
+  - "Wax-On"
+
 # The rows in each PAX's table. A workout goes to the first rule that fits:
 #   1. name_starts_with: its name starts with this
 #   2. location_ids:     F3 location it was held at

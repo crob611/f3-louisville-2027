@@ -77,7 +77,8 @@ begin
   last_day = [end_date, Date.today].compact.min
   events = start_date > last_day ? [] : client.event_instances(region_org_ids: regions, from: start_date, to: last_day)
   puts "Fetching attendance for #{events.size} workouts"
-  stats = Stats.new(events, fetch_attendance(client, events), locations: locations, count_co_q: config.fetch("count_co_q"))
+  stats = Stats.new(events, fetch_attendance(client, events), locations: locations, count_co_q: config.fetch("count_co_q"),
+                    only: demo ? [] : Array(config["pax"]))
 rescue F3Client::Error => e
   abort "F3 API error, page not rebuilt: #{e.message}"
 end
